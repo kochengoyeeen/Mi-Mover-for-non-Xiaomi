@@ -1,0 +1,6 @@
+id=mi_mover_aosp_mod
+name=Mi Mover AOSP Enablement
+version=v1.3
+versionCode=4
+author=CustomMod
+description=Mi Mover (com.miui.huanji) as a priv-app for non-Xiaomi devices: BACKUP permission whitelist, pre-extracted arm64 libs, and APK patched to not call the removed IBackupManager.hasBackupPassword().
