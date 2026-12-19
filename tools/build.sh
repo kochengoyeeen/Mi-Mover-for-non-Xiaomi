@@ -46,6 +46,9 @@ cp "$WORK/signed/"*-aligned-debugSigned.apk "$APPDIR/MiMover.apk"
 # System apps do not get native libs extracted at runtime -> ship them as plain files
 mkdir -p "$APPDIR/lib/arm64"
 unzip -q -j -o "$APK" 'lib/arm64-v8a/*.so' -d "$APPDIR/lib/arm64"
+# The APK is re-signed, but libmitransfer_lr.so insists on Xiaomi's signature -> neutralise that check
+echo "==> patch native signature check"
+python3 "$ROOT/tools/patch_native.py" "$APPDIR/lib/arm64/libmitransfer_lr.so"
 find "$WORK/module" -type d -exec chmod 0755 {} +
 find "$WORK/module" -type f -exec chmod 0644 {} +
 
